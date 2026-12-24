@@ -1,0 +1,27 @@
+name: Extract archive
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract scamshield.zip
+        run: |
+          mkdir -p /tmp/extracted
+          unzip -o scamshield.zip -d /tmp/extracted
+          count=$(find /tmp/extracted -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$count" -eq 1 ] && [ -d "$(find /tmp/extracted -mindepth 1 -maxdepth 1)" ]; then
+            src="$(find /tmp/extracted -mindepth 1 -maxdepth 1)"
+          else
+            src=/tmp/extracted
+          fi
+          cp -a "$src"/. .
+          rm -f scamshield.zip
+          rm -rf .github/workflows/extract.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract ScamShield project files"
+          git push
