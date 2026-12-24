@@ -1,0 +1,57 @@
+$ python3 -m scamshield "Dear customer, URGENT! Your account suspended. Verify now immediately, enter your password at https://paypal-secure-login.xyz/verify !!"
+ScamShield verdict: HIGH RISK  (risk score 80/100)
+
+[URL Agent] +32
+  - high-abuse TLD: .xyz
+  - brand name embedded in non-brand domain: paypal-secure-login.xyz
+  - credential-action words in URL path
+
+[Language Agent] +40
+  - urgency/pressure phrase: urgent, immediately, account suspended, verify now
+  - money/credential request: password
+  - impersonation-style greeting: dear customer
+  - excessive exclamation marks
+
+[Structure Agent] +8
+  - short message whose main content is a link
+
+Advice: Do not click, reply, or send money/codes. Contact the organisation via its official app/number.
+Note: explainable heuristic triage only — absence of signals is not proof a message is safe.
+
+$ python3 -m scamshield "【官方通知】您的账户异常，24小时内立即转账到安全账户，否则冻结"
+ScamShield verdict: SUSPICIOUS  (risk score 40/100)
+
+[URL Agent] +0
+  - no signals found
+
+[Language Agent] +40
+  - urgency/pressure phrase: 立即, 24小时内, 账户异常
+  - money/credential request: 转账, 安全账户
+  - impersonation-style greeting: 官方通知
+
+[Structure Agent] +0
+  - no signals found
+
+Advice: Do not click, reply, or send money/codes. Contact the organisation via its official app/number.
+Note: explainable heuristic triage only — absence of signals is not proof a message is safe.
+
+$ python3 -m scamshield "Hi team, study group meets tomorrow at 3pm in the library, bring your notes"
+ScamShield verdict: NO STRONG SIGNALS  (risk score 0/100)
+
+[URL Agent] +0
+  - no signals found
+
+[Language Agent] +0
+  - no signals found
+
+[Structure Agent] +0
+  - no signals found
+
+Advice: Still verify through official channels before entering credentials or paying.
+Note: explainable heuristic triage only — absence of signals is not proof a message is safe.
+
+$ python3 -m unittest discover -s tests
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
